@@ -36,4 +36,8 @@ public class Entrenador {
     @OneToOne
     @JoinColumn(name = "partida_id", nullable = false, unique = true)
     private Partida partida;
+
+    @OneToOne
+    @JoinColumn(name = "club_id", nullable = false, unique = true)
+    private Club club;
 }
