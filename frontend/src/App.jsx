@@ -1,38 +1,32 @@
 
-import { useState } from 'react'
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { House, Users } from 'lucide-react'
+import Inicio from './pages/Inicio'
+import Plantilla from './pages/Plantilla'
 import './App.css'
 
 function App() {
-  const [mensaje, setMensaje] = useState('')
-
-  async function conectarBackend() {
-    try {
-      const respuesta = await fetch('/api/test')
-
-      if (!respuesta.ok) {
-        throw new Error('Error de conexión')
-      }
-
-      const datos = await respuesta.text()
-      setMensaje(datos)
-
-    } catch (error) {
-      setMensaje('Error al conectar con el backend')
-      console.error(error)
-    }
-  }
-
   return (
-    <div>
-      <h1>Handball Manager</h1>
-      <h2>Proyecto TFG</h2>
+    <BrowserRouter>
 
-      <button onClick={conectarBackend}>
-        Conectar con el backend
-      </button>
+      <nav>
+        <Link to="/">
+          <House size={20} /> Inicio
+        </Link>
 
-      <p>{mensaje}</p>
-    </div>
+        {' | '}
+
+        <Link to="/plantilla">
+          <Users size={20} /> Plantilla
+        </Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Inicio />} />
+        <Route path="/plantilla" element={<Plantilla />} />
+      </Routes>
+
+    </BrowserRouter>
   )
 }
 
