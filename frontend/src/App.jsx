@@ -1,31 +1,19 @@
-
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
-import { House, Users } from 'lucide-react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Login from './pages/Login'
 import Inicio from './pages/Inicio'
 import Plantilla from './pages/Plantilla'
 import './App.css'
+import Registro from './pages/Registro'
 
 function App() {
   return (
     <BrowserRouter>
-
-      <nav>
-        <Link to="/">
-          <House size={20} /> Inicio
-        </Link>
-
-        {' | '}
-
-        <Link to="/plantilla">
-          <Users size={20} /> Plantilla
-        </Link>
-      </nav>
-
       <Routes>
-        <Route path="/" element={<Inicio />} />
+        <Route path="/" element={<Login />} />
+        <Route path="/inicio" element={<Inicio />} />
         <Route path="/plantilla" element={<Plantilla />} />
+        <Route path="/registro" element={<Registro />} />
       </Routes>
-
     </BrowserRouter>
   )
 }

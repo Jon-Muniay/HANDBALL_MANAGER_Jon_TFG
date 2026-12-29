@@ -1,0 +1,187 @@
+/* Contenedor principal */
+
+.login {
+  display: grid;
+  grid-template-columns: 68% 32%;
+  min-height: 100vh;
+  background-color: var(--color-fondo);
+}
+
+/* Imagen de Mikkel Hansen */
+
+.login-imagen {
+  height: 100vh;
+}
+
+.login-imagen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+/* Zona del formulario */
+
+.login-contenido {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 8%;
+}
+
+/* Título */
+
+.login-contenido h1 {
+  font-size: 4.5vw;
+  margin-bottom: 40px;
+  line-height: 1;
+}
+
+/* Formulario */
+
+.login-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Campos del formulario */
+
+.login-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Etiquetas */
+
+.login-campo label {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* Campos de texto */
+
+.login-campo input {
+  width: 100%;
+  height: 55px;
+  padding: 0 15px;
+  font-size: 18px;
+  border: 2px solid var(--color-texto);
+  background-color: var(--color-fondo);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+/* Campo seleccionado */
+
+.login-campo input:focus {
+  border-color: var(--color-primario);
+}
+
+/* Botón de inicio de sesión */
+
+.login-boton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  height: 75px;
+  padding: 0 35px;
+  margin-top: 15px;
+
+  background-color: var(--color-primario);
+  color: white;
+  border: none;
+
+  font-size: 36px;
+  font-weight: 900;
+  font-style: italic;
+
+  clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+
+  transition: background-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+/* Efecto al pasar el ratón */
+
+.login-boton:hover {
+  background-color: var(--color-primario-hover);
+}
+
+/* Animación de la flecha */
+
+.login-boton svg {
+  transition: transform 0.2s ease;
+}
+
+.login-boton:hover svg {
+  transform: translateX(6px);
+}
+
+/* Efecto al pulsar */
+
+.login-boton:active {
+  transform: scale(0.98);
+}
+
+/* Contenedor de la contraseña */
+
+.login-password {
+  position: relative;
+  width: 100%;
+}
+
+.login-password input {
+  padding-right: 55px;
+}
+
+/* Botón para mostrar y ocultar la contraseña */
+
+.login-ojo {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: none;
+  border: none;
+  color: var(--color-texto);
+
+  transition: color 0.2s ease;
+}
+
+.login-ojo:hover {
+  color: var(--color-primario);
+}
+/* Enlace de crear cuenta */
+
+.login-registro {
+  align-self: flex-start;
+  margin-top: 40px;
+
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+
+  color: var(--color-primario);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+
+  transition: color 0.2s ease;
+}
+
+/* Efecto al pasar el ratón */
+
+.login-registro:hover {
+  color: var(--color-primario-hover);
+}

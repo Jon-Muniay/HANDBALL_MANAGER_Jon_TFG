@@ -1,0 +1,186 @@
+/* Contenedor principal */
+
+.registro {
+  display: grid;
+  grid-template-columns: 32% 68%;
+  min-height: 100vh;
+  background-color: var(--color-fondo);
+}
+
+/* Imagen de Álex Dujshebaev */
+
+.registro-imagen {
+  height: 100vh;
+}
+
+.registro-imagen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top right;
+}
+
+/* Zona del formulario */
+
+.registro-contenido {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px 8%;
+}
+
+/* Título */
+
+.registro-contenido h1 {
+  font-size: 4.5vw;
+  margin-bottom: 30px;
+  line-height: 1;
+}
+
+/* Formulario */
+
+.registro-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Campos del formulario */
+
+.registro-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Etiquetas */
+
+.registro-campo label {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* Campos de texto */
+
+.registro-campo input {
+  width: 100%;
+  height: 55px;
+  padding: 0 15px;
+  font-size: 18px;
+  border: 2px solid var(--color-texto);
+  background-color: var(--color-fondo);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+/* Campo seleccionado */
+
+.registro-campo input:focus {
+  border-color: var(--color-primario);
+}
+
+/* Contenedor de las contraseñas */
+
+.registro-password {
+  position: relative;
+  width: 100%;
+}
+
+.registro-password input {
+  padding-right: 55px;
+}
+
+/* Icono para mostrar y ocultar contraseña */
+
+.registro-ojo {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: none;
+  border: none;
+  color: var(--color-texto);
+
+  transition: color 0.2s ease;
+}
+
+.registro-ojo:hover {
+  color: var(--color-primario);
+}
+
+/* Botón de crear cuenta */
+
+.registro-boton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  height: 70px;
+  padding: 0 35px;
+  margin-top: 15px;
+
+  background-color: var(--color-primario);
+  color: white;
+  border: none;
+
+  font-size: 34px;
+  font-weight: 900;
+  font-style: italic;
+
+  clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+
+  transition: background-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+/* Efecto al pasar el ratón */
+
+.registro-boton:hover {
+  background-color: var(--color-primario-hover);
+}
+
+/* Animación de la flecha */
+
+.registro-boton svg {
+  transition: transform 0.2s ease;
+}
+
+.registro-boton:hover svg {
+  transform: translateX(6px);
+}
+
+/* Efecto al pulsar */
+
+.registro-boton:active {
+  transform: scale(0.98);
+}
+
+/* Enlace de iniciar sesión */
+
+.registro-login {
+  align-self: flex-start;
+  margin-top: 30px;
+
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+
+  color: var(--color-primario);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+
+  transition: color 0.2s ease;
+}
+
+.registro-login:hover {
+  color: var(--color-primario-hover);
+}
