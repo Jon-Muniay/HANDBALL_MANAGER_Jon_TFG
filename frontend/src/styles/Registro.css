@@ -184,3 +184,26 @@
 .registro-login:hover {
   color: var(--color-primario-hover);
 }
+
+/* Mensaje de error */
+
+.registro-error {
+  color: var(--color-error);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Mensaje de éxito */
+
+.registro-exito {
+  color: var(--color-exito);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Botón deshabilitado durante el registro */
+
+.registro-boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

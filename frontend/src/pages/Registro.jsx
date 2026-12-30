@@ -1,13 +1,70 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Eye, EyeOff } from 'lucide-react'
+import { registrarUsuario } from '../services/authService'
 import alex from '../assets/images/alex.webp'
 import '../styles/Registro.css'
 
 function Registro() {
 
+  // Estados para mostrar y ocultar las contraseñas
+  const navigate = useNavigate()
   const [mostrarPassword, setMostrarPassword] = useState(false)
   const [mostrarConfirmarPassword, setMostrarConfirmarPassword] = useState(false)
+
+  // Estados del registro
+  const [error, setError] = useState('')
+  const [mensaje, setMensaje] = useState('')
+  const [cargando, setCargando] = useState(false)
+
+  // Gestionar el registro del usuario
+  async function manejarRegistro(e) {
+    e.preventDefault()
+
+    if (cargando) return
+
+    setError('')
+    setMensaje('')
+
+    // Recoger los datos del formulario
+    const formulario = e.currentTarget
+    const datos = Object.fromEntries(new FormData(formulario))
+
+    // Comprobar que las contraseñas coinciden
+    if (datos.password !== datos.confirmarPassword) {
+      setError('Las contraseñas no coinciden')
+      return
+    }
+
+    try {
+      setCargando(true)
+
+      // Enviar los datos al backend
+      const respuesta = await registrarUsuario(datos)
+
+     setMensaje(respuesta)
+
+  formulario.reset()
+
+  setMostrarPassword(false)
+  setMostrarConfirmarPassword(false)
+
+    setTimeout(() => {
+   navigate('/', { replace: true })
+    }, 1500)
+
+    } catch (error) {
+
+      if (error instanceof TypeError) {
+        setError('No se pudo conectar con el servidor')
+      } else {
+        setError(error.message)
+      }
+
+    } finally {
+      setCargando(false)
+    }
+  }
 
   return (
     <main className="registro">
@@ -19,12 +76,15 @@ function Registro() {
 
         <form
           className="registro-formulario"
-          onSubmit={(e) => e.preventDefault()}
+          onSubmit={manejarRegistro}
         >
 
           {/* Nombre de usuario */}
           <div className="registro-campo">
-            <label htmlFor="nombreUsuario">Nombre de usuario</label>
+            <label htmlFor="nombreUsuario">
+              Nombre de usuario
+            </label>
+
             <input
               type="text"
               id="nombreUsuario"
@@ -38,7 +98,10 @@ function Registro() {
 
           {/* Correo electrónico */}
           <div className="registro-campo">
-            <label htmlFor="email">Correo electrónico</label>
+            <label htmlFor="email">
+              Correo electrónico
+            </label>
+
             <input
               type="email"
               id="email"
@@ -51,9 +114,12 @@ function Registro() {
 
           {/* Contraseña */}
           <div className="registro-campo">
-            <label htmlFor="password">Contraseña</label>
+            <label htmlFor="password">
+              Contraseña
+            </label>
 
             <div className="registro-password">
+
               <input
                 type={mostrarPassword ? 'text' : 'password'}
                 id="password"
@@ -68,18 +134,29 @@ function Registro() {
                 type="button"
                 className="registro-ojo"
                 onClick={() => setMostrarPassword(!mostrarPassword)}
-                aria-label={mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                aria-label={
+                  mostrarPassword
+                    ? 'Ocultar contraseña'
+                    : 'Mostrar contraseña'
+                }
               >
-                {mostrarPassword ? <EyeOff size={26} /> : <Eye size={26} />}
+                {mostrarPassword
+                  ? <EyeOff size={26} />
+                  : <Eye size={26} />
+                }
               </button>
+
             </div>
           </div>
 
           {/* Confirmar contraseña */}
           <div className="registro-campo">
-            <label htmlFor="confirmarPassword">Confirmar contraseña</label>
+            <label htmlFor="confirmarPassword">
+              Confirmar contraseña
+            </label>
 
             <div className="registro-password">
+
               <input
                 type={mostrarConfirmarPassword ? 'text' : 'password'}
                 id="confirmarPassword"
@@ -93,17 +170,48 @@ function Registro() {
               <button
                 type="button"
                 className="registro-ojo"
-                onClick={() => setMostrarConfirmarPassword(!mostrarConfirmarPassword)}
-                aria-label={mostrarConfirmarPassword ? 'Ocultar confirmación' : 'Mostrar confirmación'}
+                onClick={() =>
+                  setMostrarConfirmarPassword(!mostrarConfirmarPassword)
+                }
+                aria-label={
+                  mostrarConfirmarPassword
+                    ? 'Ocultar confirmación'
+                    : 'Mostrar confirmación'
+                }
               >
-                {mostrarConfirmarPassword ? <EyeOff size={26} /> : <Eye size={26} />}
+                {mostrarConfirmarPassword
+                  ? <EyeOff size={26} />
+                  : <Eye size={26} />
+                }
               </button>
+
             </div>
           </div>
 
+          {/* Mensaje de error */}
+          {error && (
+            <p className="registro-error" role="alert">
+              {error}
+            </p>
+          )}
+
+          {/* Mensaje de éxito */}
+          {mensaje && (
+            <p className="registro-exito" role="status">
+              {mensaje}
+            </p>
+          )}
+
           {/* Botón de registro */}
-          <button type="submit" className="registro-boton">
-            <span>Crear cuenta</span>
+          <button
+            type="submit"
+            className="registro-boton"
+            disabled={cargando}
+          >
+            <span>
+              {cargando ? 'Creando cuenta...' : 'Crear cuenta'}
+            </span>
+
             <ArrowRight size={36} strokeWidth={2.5} />
           </button>
 

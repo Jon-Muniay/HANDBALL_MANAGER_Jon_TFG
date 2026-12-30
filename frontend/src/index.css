@@ -65,3 +65,186 @@ h1, h2 {
 h3, h4 {
   font-weight: 800;
 }
+
+
+/* TRANSICIONES HANDBALL MANAGER */
+
+.login,
+.registro {
+  position: relative;
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+/* Transición hacia el registro */
+
+@keyframes barridoRegistro {
+  0% {
+    transform: translateX(-120%) skewX(-15deg);
+  }
+
+  100% {
+    transform: translateX(120%) skewX(-15deg);
+  }
+}
+
+/* Transición hacia el login */
+
+@keyframes barridoLogin {
+  0% {
+    transform: translateX(120%) skewX(-15deg);
+  }
+
+  100% {
+    transform: translateX(-120%) skewX(-15deg);
+  }
+}
+
+/* Franjas de transición */
+
+.login::before,
+.login::after,
+.registro::before,
+.registro::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: -30%;
+  width: 160%;
+  height: 100%;
+  pointer-events: none;
+  transform-origin: center;
+}
+
+/* Franja negra */
+
+.login::before,
+.registro::before {
+  background-color: #101014;
+  z-index: 100;
+}
+
+/* Franja azul */
+
+.login::after,
+.registro::after {
+  background-color: var(--color-primario);
+  z-index: 101;
+}
+
+/* Dirección de entrada al registro */
+
+.registro::before {
+  animation: barridoRegistro 0.72s
+    cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+.registro::after {
+  animation: barridoRegistro 0.72s
+    cubic-bezier(0.76, 0, 0.24, 1) 0.06s both;
+}
+
+/* Dirección de entrada al login */
+
+.login::before {
+  animation: barridoLogin 0.72s
+    cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+.login::after {
+  animation: barridoLogin 0.72s
+    cubic-bezier(0.76, 0, 0.24, 1) 0.06s both;
+}
+
+/* 
+   ENTRADA DE LOS FORMULARIOS
+  */
+
+@keyframes aparecerContenido {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Títulos */
+
+.login-contenido h1,
+.registro-contenido h1 {
+  animation: aparecerContenido 0.45s
+    cubic-bezier(0.22, 1, 0.36, 1) 0.38s backwards;
+}
+
+/* Campos del formulario */
+
+.login-campo,
+.registro-campo {
+  animation: aparecerContenido 0.4s
+    cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Aparición escalonada */
+
+.login-campo:nth-child(1),
+.registro-campo:nth-child(1) {
+  animation-delay: 0.43s;
+}
+
+.login-campo:nth-child(2),
+.registro-campo:nth-child(2) {
+  animation-delay: 0.48s;
+}
+
+.registro-campo:nth-child(3) {
+  animation-delay: 0.53s;
+}
+
+.registro-campo:nth-child(4) {
+  animation-delay: 0.58s;
+}
+
+/* Botones */
+
+.login-boton,
+.registro-boton {
+  animation: aparecerContenido 0.4s
+    cubic-bezier(0.22, 1, 0.36, 1) 0.63s backwards;
+}
+
+/* Enlaces inferiores */
+
+.login-registro,
+.registro-login {
+  animation: aparecerContenido 0.4s
+    cubic-bezier(0.22, 1, 0.36, 1) 0.68s backwards;
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .login::before,
+  .login::after,
+  .registro::before,
+  .registro::after {
+    display: none;
+  }
+
+  .login-contenido h1,
+  .registro-contenido h1,
+  .login-campo,
+  .registro-campo,
+  .login-boton,
+  .registro-boton,
+  .login-registro,
+  .registro-login {
+    animation: none;
+  }
+}
