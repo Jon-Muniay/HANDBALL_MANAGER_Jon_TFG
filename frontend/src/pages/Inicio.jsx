@@ -1,38 +1,50 @@
-
 import { useState } from 'react'
+import { useNavigate, useOutletContext } from 'react-router-dom'
+import { cerrarSesion } from '../services/authService'
 
 function Inicio() {
-  const [mensaje, setMensaje] = useState('')
 
-  async function conectarBackend() {
+  const navigate = useNavigate()
+  const usuario = useOutletContext()
+
+  const [error, setError] = useState('')
+  const [cargando, setCargando] = useState(false)
+
+  // Gestionar el cierre de sesión
+  async function manejarCierreSesion() {
+
     try {
-      const respuesta = await fetch('/api/test')
+      setCargando(true)
+      setError('')
 
-      if (!respuesta.ok) {
-        throw new Error('Error de conexión')
-      }
+      await cerrarSesion()
 
-      const datos = await respuesta.text()
-      setMensaje(datos)
+      navigate('/', { replace: true })
 
-    } catch (error) {
-      setMensaje('Error al conectar con el backend')
-      console.error(error)
+    } catch {
+      setError('Error al cerrar la sesión')
+    } finally {
+      setCargando(false)
     }
   }
 
   return (
-    <div>
+    <main>
       <h1>Handball Manager</h1>
-      <h2>Proyecto TFG</h2>
 
-      <button onClick={conectarBackend}>
-        Conectar con el backend
+      <h2>Bienvenido, {usuario.nombreUsuario}</h2>
+
+      <p>Correo electrónico: {usuario.email}</p>
+
+      <button
+        onClick={manejarCierreSesion}
+        disabled={cargando}
+      >
+        {cargando ? 'Cerrando sesión...' : 'Cerrar sesión'}
       </button>
 
-      <p>{mensaje}</p>
-    </div>
+      {error && <p role="alert">{error}</p>}
+    </main>
   )
 }
-
 export default Inicio

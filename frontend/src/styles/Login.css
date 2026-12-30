@@ -185,3 +185,17 @@
 .login-registro:hover {
   color: var(--color-primario-hover);
 }
+/* Mensaje de error */
+
+.login-error {
+  color: var(--color-error);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Botón deshabilitado durante el inicio de sesión */
+
+.login-boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

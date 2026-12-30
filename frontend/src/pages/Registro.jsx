@@ -2,13 +2,18 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Eye, EyeOff } from 'lucide-react'
 import { registrarUsuario } from '../services/authService'
+import SeguridadPassword from '../components/SeguridadPassword'
 import alex from '../assets/images/alex.webp'
 import '../styles/Registro.css'
 
 function Registro() {
 
-  // Estados para mostrar y ocultar las contraseñas
   const navigate = useNavigate()
+
+  // Estado de la contraseña
+  const [password, setPassword] = useState('')
+
+  // Estados para mostrar y ocultar las contraseñas
   const [mostrarPassword, setMostrarPassword] = useState(false)
   const [mostrarConfirmarPassword, setMostrarConfirmarPassword] = useState(false)
 
@@ -21,7 +26,7 @@ function Registro() {
   async function manejarRegistro(e) {
     e.preventDefault()
 
-    if (cargando) return
+    if (cargando || mensaje) return
 
     setError('')
     setMensaje('')
@@ -42,16 +47,21 @@ function Registro() {
       // Enviar los datos al backend
       const respuesta = await registrarUsuario(datos)
 
-     setMensaje(respuesta)
+      // Mostrar mensaje de éxito
+      setMensaje(respuesta)
 
-  formulario.reset()
+      // Limpiar el formulario
+      formulario.reset()
+      setPassword('')
 
-  setMostrarPassword(false)
-  setMostrarConfirmarPassword(false)
+      // Ocultar las contraseñas
+      setMostrarPassword(false)
+      setMostrarConfirmarPassword(false)
 
-    setTimeout(() => {
-   navigate('/', { replace: true })
-    }, 1500)
+      // Redirigir al inicio de sesión
+      setTimeout(() => {
+        navigate('/', { replace: true })
+      }, 1500)
 
     } catch (error) {
 
@@ -81,6 +91,7 @@ function Registro() {
 
           {/* Nombre de usuario */}
           <div className="registro-campo">
+
             <label htmlFor="nombreUsuario">
               Nombre de usuario
             </label>
@@ -94,10 +105,12 @@ function Registro() {
               maxLength={30}
               required
             />
+
           </div>
 
           {/* Correo electrónico */}
           <div className="registro-campo">
+
             <label htmlFor="email">
               Correo electrónico
             </label>
@@ -110,10 +123,12 @@ function Registro() {
               maxLength={100}
               required
             />
+
           </div>
 
           {/* Contraseña */}
           <div className="registro-campo">
+
             <label htmlFor="password">
               Contraseña
             </label>
@@ -127,6 +142,8 @@ function Registro() {
                 autoComplete="new-password"
                 minLength={8}
                 maxLength={64}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 required
               />
 
@@ -147,10 +164,15 @@ function Registro() {
               </button>
 
             </div>
+
+            {/* Indicador de seguridad con portería */}
+            <SeguridadPassword password={password} />
+
           </div>
 
           {/* Confirmar contraseña */}
           <div className="registro-campo">
+
             <label htmlFor="confirmarPassword">
               Confirmar contraseña
             </label>
@@ -186,6 +208,7 @@ function Registro() {
               </button>
 
             </div>
+
           </div>
 
           {/* Mensaje de error */}
@@ -206,10 +229,15 @@ function Registro() {
           <button
             type="submit"
             className="registro-boton"
-            disabled={cargando}
+            disabled={cargando || Boolean(mensaje)}
           >
             <span>
-              {cargando ? 'Creando cuenta...' : 'Crear cuenta'}
+              {cargando
+                ? 'Creando cuenta...'
+                : mensaje
+                  ? 'Cuenta creada'
+                  : 'Crear cuenta'
+              }
             </span>
 
             <ArrowRight size={36} strokeWidth={2.5} />
